@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Exile Atlas 2",
+  "short_name": "Exile Atlas 2",
+  "description": "Guides de builds Path of Exile 2, avec arbre de talents interactif.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10151e",
+  "theme_color": "#10151e",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

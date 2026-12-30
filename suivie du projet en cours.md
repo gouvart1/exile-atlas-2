@@ -1,0 +1,117 @@
+# Exile Atlas 2 | Suivi de projet et transmission à Claude
+
+**État du dossier : 30 décembre 2026**  
+**Responsable du projet : Benoît Gouvart**  
+**Site public :** https://gouvart1.github.io/exile-atlas-2/  
+**Dépôt GitHub :** `gouvart1/exile-atlas-2`  
+**But de ce fichier :** transmettre le contexte, les décisions, l'avancement, les tests et la prochaine action à un autre assistant (Claude, Copilot, etc.). Ce document décrit l'état connu de la conversation, pas un audit complet du dépôt actuel.
+
+## 1. Objectif du projet
+Créer une application **Exile Atlas 2** consacrée à Path of Exile 2 : choix des meilleurs builds par classe, guide de leveling étape par étape et par acte, gemmes actives et de soutien, équipements, arbre de talents et endgame. Première priorité : **Druide, Plant Oracle / Entangle Oracle** du niveau 1 à l'endgame.
+
+**Règles de travail décidées par Benoît**
+- Le guide doit s'afficher **entièrement dans l'application**. Les sites de référence sont des crédits en fin de guide, pas des redirections obligatoires.
+- Interface et explications **en français** ; noms de talents français suivis du nom anglais entre parenthèses.
+- Conserver les fonctionnalités validées, ne pas modifier au hasard ; travailler par petites étapes et tester avant la suite.
+- PC et téléphone Android ; application installable avec sa propre fenêtre ; interface adaptée au tactile.
+- Préserver les données et la progression utilisateur lors des mises à jour.
+- Utiliser les données officielles de l'arbre et ses connexions ; ne pas présenter un chemin de passifs calculé comme le parcours vérifié du build.
+
+## 2. Architecture actuelle
+- Dépôt GitHub public, publication via **GitHub Pages**, branche `main`, dossier `/(root)` (configuration déclarée et vérifiée par l'utilisateur).
+- Application initialement autonome dans `index.html` (environ 1,5 Mo dans la version transmise), avec catalogue de classes, guide Plant Oracle, arbre SVG interactif et icônes intégrées.
+- PWA Android préparée avec cinq fichiers **à la racine** :
+  1. `index.html` : interface, guide et arbre.
+  2. `manifest.webmanifest` : nom Exile Atlas 2, `display: standalone`, démarrage `./`.
+  3. `service-worker.js` : cache des ressources de base et navigation hors ligne.
+  4. `icon-192.png`.
+  5. `icon-512.png`.
+- `README.md` est également présent dans le dépôt.
+- L'archive PWA produite précédemment s'appelait `Exile_Atlas_2_PWA_GitHub.zip` ; **le dépôt GitHub en ligne est la source de vérité actuelle**, car l'utilisateur a publié les fichiers.
+- Un ancien QR code pointe vers https://gouvart1.github.io/exile-atlas-2/ ; l'URL n'a pas changé.
+
+## 3. Plan d'action et état des étapes
+
+| Étape | État | Faits et limites |
+|---|---|---|
+| Définir le concept du site et le premier build | ✅ Décidé | Guide par classe/acte/niveau ; premier build Plant Oracle. |
+| Afficher les informations dans la page, sources en crédits | ✅ Principe appliqué | Le contenu complet et la précision des guides restent à enrichir. |
+| Traduire l'interface et les talents | 🟡 Partiel | Français majoritaire ; certains effets complexes peuvent rester imparfaits. |
+| Intégrer l'arbre officiel et les connexions | ✅ Base validée par Benoît | Arbre interactif issu des données de Grinding Gear Games. |
+| Intégrer les icônes officielles | ✅ Base visuelle validée | Certaines correspondances peuvent manquer ; ne pas refaire sans besoin. |
+| Afficher les noms/effets au clic | ✅ Test utilisateur positif | Fenêtre de description sur l'arbre. |
+| Plein écran, zoom et déplacement | ✅ Premier test positif | Contrôles PC et téléphone ; améliorations possibles ultérieurement. |
+| Ne laisser que les numéros sur l'arbre | ✅ Modifié | Noms/effets dans la fenêtre au clic. |
+| Finaliser le parcours exact des passifs de l'acte 1 | 🔴 À faire | Chemin actuel **provisoire/calculé**, pas validé contre le planificateur de Raxxanterax. |
+| Adapter l'affichage au téléphone | ✅ Premier test validé | L'utilisateur indique que le fonctionnement semble correct, ajustements possibles plus tard. |
+| Publier sur GitHub Pages | ✅ Confirmé | Déploiements GitHub Actions verts selon Benoît. |
+| Installer la PWA sur Android | ✅ Confirmé | Après résolution d'un problème d'icône/cache, Benoît dit : « ok maintenant sa fonctionne ». |
+| Vérifier la PWA hors ligne | 🟡 Non testé explicitement | Le service worker existe, mais aucun test de fermeture/réouverture sans réseau confirmé. |
+| Fiabiliser les mises à jour | 🔴 **Prochaine priorité choisie** | Versioning du cache, détection d'une nouvelle version, bouton de mise à jour, préservation des données. |
+| Étendre aux autres actes/builds et endgame | 🟡 En cours/à compléter | Ne pas confondre présence de sections et guide exhaustif validé. |
+
+## 4. Historique des incidents importants
+1. Dans certains aperçus sécurisés, `localStorage` déclenchait `SecurityError` : l'application doit rester utilisable même lorsque le stockage est indisponible.
+2. Les premiers arbres étaient des bulles sans descriptions ; le clic et la fenêtre d'informations ont été corrigés par itérations.
+3. L'utilisateur voulait une représentation proche de Mobalytics, avec vraies connexions, icônes, zoom et description au clic.
+4. Sur Android, un simple raccourci ouvrait Chrome et l'installation échouait ; une PWA avec manifeste, icônes et service worker a été préparée.
+5. `icon-192.png` renvoyait initialement 404 sur Android ; le fichier est ensuite devenu accessible sur PC, et l'utilisateur a confirmé que l'installation Android fonctionne.
+6. **Important :** la publication GitHub Pages n'assure pas à elle seule que le service worker met immédiatement à jour les fichiers déjà mis en cache. Ne pas promettre une actualisation instantanée.
+
+## 5. Prochaine intervention : fiabiliser les mises à jour
+**Objectif :** après un commit sur GitHub, l'application installée sur Android doit pouvoir détecter la nouvelle version et la charger sans réinstallation ni perte de progression.
+
+### Travail technique proposé (à réaliser, pas encore fait)
+1. **Sauvegarder** le dépôt ou créer une branche de test avant modification.
+2. Examiner les versions réellement publiées de `index.html`, `manifest.webmanifest` et `service-worker.js`.
+3. Définir un **identifiant de version** unique, visible dans l'application (ex. `1.1.0`).
+4. Faire évoluer le service worker : cache versionné, nettoyage des anciens caches, stratégie de navigation cohérente, éviter les mélanges de versions.
+5. Ajouter une **détection de mise à jour** via `registration.update()` et les événements du service worker (`updatefound`, `waiting`, `controllerchange`).
+6. Afficher une bannière **« Nouvelle version disponible »** avec bouton **« Mettre à jour »** ; n'actualiser qu'après action utilisateur pour éviter de couper une consultation.
+7. Préserver les données utilisateur (ne jamais vider automatiquement `localStorage`/IndexedDB ; tester le comportement réel du suivi de progression).
+8. Tester sur PC et Android : version A installée → publication version B → détection → clic Mettre à jour → nouvelle version visible, progression conservée.
+9. Tester séparément le hors ligne : ouvrir une fois en ligne, couper Wi-Fi et données mobiles, fermer/réouvrir l'application, vérifier guide/arbre/icônes.
+10. Faire valider le résultat par Benoît avant d'ajouter d'autres fonctions.
+
+**Attention technique :** dans le service worker initial, la stratégie de navigation est de type réseau d'abord avec repli vers `index.html` en cache. Les mises à jour de l'interface peuvent donc ne pas être atomiques ; il faut examiner et améliorer cette logique plutôt que seulement changer le nom du cache.
+
+## 6. Sources et crédits à conserver
+- Guide Plant Oracle de Raxxanterax : https://mobalytics.gg/poe-2/builds/plant-oracle-druid-leveling-build-guide
+- Guide 9SKY : https://ninthskygames.com/en/poe2/guides/plant-oracle-druid
+- Données de l'arbre et icônes : dépôt public Grinding Gear Games `poe2-skilltree-export`.
+- Les informations de builds dépendent des patchs : vérifier la version du jeu avant de figer les recommandations.
+- Visuel de l'icône PWA généré avec Microsoft Copilot.
+
+## 7. Consignes de transmission à Claude
+> Je reprends le projet Exile Atlas 2 de Benoît Gouvart. Lis ce document, puis examine les fichiers actuels de mon dépôt `gouvart1/exile-atlas-2` (je peux te les fournir). **Priorité immédiate : fiabiliser les mises à jour de la PWA Android**, sans casser le guide Plant Oracle, l'arbre officiel, les icônes, le zoom, les descriptions au clic ni l'interface mobile. Procède par modification ciblée, fournis les fichiers exacts à remplacer sur GitHub et une procédure de test simple. N'affirme pas qu'un test Android a réussi tant que je ne l'ai pas confirmé. Mets à jour ce fichier de suivi à chaque étape, en distinguant « fait », « testé », « à faire » et « bloqué ».
+
+## 8. Journal des prochaines modifications (à compléter à chaque session)
+| Date | Modification | Fichiers modifiés | Test effectué | Résultat / prochaine action |
+|---|---|---|---|---|
+| 30/12/2026 | Création de ce document de transmission | Ce fichier `.md` | Relecture de l'historique de conversation | Prochaine tâche : mise à jour fiable de la PWA |
+
+**Règle permanente :** à la fin de chaque session, actualiser les sections 3, 5 et 8, puis transmettre la nouvelle version de ce document avec les fichiers modifiés.
+
+## 9. Protocole GitHub commun Copilot / Claude
+
+**GitHub est la référence commune.** Les deux assistants doivent travailler à partir de la dernière version publiée, et non d'un ancien fichier conservé localement.
+
+1. **Début de session :** lire ce `SUIVI_PROJET.md`, puis examiner les fichiers actuels du dépôt `gouvart1/exile-atlas-2`. Vérifier la version de `index.html` et de `service-worker.js` avant toute modification.
+2. **Avant modification :** sauvegarder les fichiers concernés ou créer une branche de test. Décrire le changement ciblé et les fonctions qui doivent rester inchangées.
+3. **Développement :** fournir les fichiers réellement modifiés, pas seulement une explication ou un lien vers un prototype.
+4. **Validation :** distinguer les contrôles techniques (syntaxe, liens, manifest) des tests réels par Benoît (PC, Android, hors ligne). Ne pas marquer « validé » sans son retour.
+5. **Publication :** déposer les fichiers modifiés dans GitHub, vérifier le déploiement GitHub Pages, puis tester l'application installée.
+6. **Clôture :** mettre à jour ce fichier dans le même commit, en notant la date, les fichiers, la correction, les résultats, les risques et la prochaine action.
+7. **Changement d'assistant :** transmettre l'URL du dépôt et demander explicitement de commencer par ce document. Éviter que Claude et Copilot publient simultanément deux modifications divergentes.
+
+### Statuts à utiliser systématiquement
+- **À faire** : pas encore développé.
+- **En cours** : modification commencée mais non livrée.
+- **À tester** : fichiers publiés, retour utilisateur attendu.
+- **Validé** : test utilisateur réussi et version publiée.
+- **Bloqué** : obstacle documenté et action nécessaire indiquée.
+
+### Format obligatoire des prochaines entrées de journal
+`Date | Objectif | Fichiers modifiés | Version/commit GitHub | Contrôle technique | Test PC | Test Android | Statut | Prochaine action`
+
+**État actuel de ce document :** rédigé et prêt à être ajouté à la racine du dépôt sous le nom exact `SUIVI_PROJET.md`. Son ajout à GitHub n'est pas encore confirmé.

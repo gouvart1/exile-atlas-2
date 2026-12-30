@@ -123,3 +123,14 @@ Créer une application **Exile Atlas 2** consacrée à Path of Exile 2 : choix d
 - **Principe :** vérification au démarrage, au retour au premier plan et toutes les heures ; si un nouveau worker est installé, bouton « Mettre à jour » ou « Plus tard ».
 - **Test requis :** publier ces trois fichiers ; ouvrir l'application connectée ; contrôler guide/arbre ; lors d'une version suivante, vérifier que la bannière apparaît et que le bouton charge la nouvelle version sans perdre les cases cochées. Tester hors ligne séparément.
 - **Limite :** la première transition depuis l'ancien worker qui activait immédiatement les versions peut nécessiter une réouverture de l'application ; la bannière est surtout vérifiable lors de la mise à jour suivante.
+
+## 11. Retour de test Android après publication de la v1.1.0
+
+**Retour de Benoît :** la notification « mise à jour prête » est apparue, le bouton de mise à jour a été utilisé et « tout fonctionne », **sauf le zoom à deux doigts sur téléphone**, qui ne fonctionnait déjà pas avant la v1.1.0.
+
+- **Mise à jour PWA v1.1.0 : VALIDÉE par l'utilisateur** pour la détection et le rechargement, ainsi que le fonctionnement général de l'application.
+- **Conservation de la progression :** pas de confirmation spécifique d'un test avec cases cochées ; à vérifier si nécessaire.
+- **Nouveau défaut consigné (préexistant) : À CORRIGER.** Le pincement à deux doigts (*pinch-to-zoom*) ne fonctionne pas sur l'arbre de talents Android. Les contrôles de zoom par boutons/molette sont distincts et ne prouvent pas le fonctionnement du geste tactile.
+- **Prochaine priorité :** correction ciblée du geste à deux doigts sur le SVG de l'arbre en plein écran et dans la page, sans modifier les données, icônes, connexions, sélection des talents ou mécanisme de mise à jour.
+- **Test d'acceptation :** deux doigts écartés = agrandir ; rapprochés = réduire ; déplacement à un doigt = panoramique ; toucher bref sur une icône = description ; aucun défilement parasite pendant le geste ; quitter le plein écran reste possible.
+- **Publication GitHub :** cette mise à jour du suivi reste à déposer sur `main` ; aucun correctif du zoom n'est encore publié.

@@ -198,8 +198,9 @@ Créer une application **Exile Atlas 2** consacrée à Path of Exile 2 : choix d
 - Après publication, vérifier : apparition du module, changement de build, progression par niveau, quêtes cochées après réouverture, arbre existant, mise à jour PWA et affichage mobile.
 - Les deux guides sont des documents utilisateur v5 PoE2 1.0 ; leurs informations ne constituent pas une vérification indépendante des changements de patch.
 
-### Ajustement UX de la livraison v5
-- Les guides v5 s'ouvrent maintenant **dans la fiche du build** `Entangle Oracle` ou `Minion Army Infernalist`, pas dans une section indépendante sous le catalogue.
-- La barre principale correspond au niveau choisi ; les autres étapes sont repliées.
-- L'arbre officiel et les anciennes fonctions restent accessibles dans un volet dépliable du Druide.
-- À tester : choix du build depuis l'accueil, retour au catalogue, changement de niveau et ouverture du volet de l'arbre.
+### Correction de navigation : arbre officiel préservé (01/01/2027)
+- Les deux guides v5 apparaissent dans la fiche de leur build ; la sélection du personnage dans l'accueil reste la porte d'entrée.
+- **L'arbre officiel du Druide est conservé tel quel, visible dans le guide existant**, avec icônes, connexions, plein écran, zoom et descriptions ; aucun déplacement dans un panneau caché.
+- Bouton « Aller à l'arbre officiel du Druide » ajouté au guide v5.
+- Barre adaptée au niveau avec accès aux autres phases.
+- Statut : préparé, contrôle de syntaxe seulement ; test PC et Android encore requis. Le pincement tactile demeure non validé.

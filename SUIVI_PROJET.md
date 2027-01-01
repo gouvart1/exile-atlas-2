@@ -225,3 +225,19 @@ Créer une application **Exile Atlas 2** consacrée à Path of Exile 2 : choix d
 - Les paliers de niveaux des PDF ne constituent pas un ordre exact nœud par nœud. Les talents Sorcière identifiés ont des IDs officiels, mais leurs chemins intermédiaires restent non validés.
 - Amélioration UX : niveau unique dans la fiche, équipement et passifs filtrés sur la tranche du personnage ; informations des autres étapes conservées dans les données.
 - **À tester sur appareil :** rendu et clic des deux arbres, navigation entre builds, sauvegarde des cases, mise à jour PWA, zoom tactile. Aucun test Android réel n'a été effectué ici.
+
+## 17. Correctif gestes tactiles et plein écran (01/01/2027)
+- **À tester sur Android, non validé.** Remplacement des anciens écouteurs mono-pointeur par un gestionnaire commun pour les arbres Druide et Sorcière.
+- Gestes prévus : pincement à deux doigts, panoramique à un doigt, appui bref sur un talent, molette sur PC.
+- Recalcul du `viewBox` au passage plein écran pour conserver les proportions et éviter le zoom déformé.
+- Le contenu des deux guides et les nœuds officiels ne sont pas modifiés.
+- Contrôle effectué : syntaxe JS. Test tactile réel sur Android et régression du clic encore nécessaires.
+
+## 18. Audit navigation et sources (01/01/2027)
+- Un même gestionnaire de gestes `bindTreeGestures` est utilisé sur les deux SVG; les fonctions de rendu et de centrage sont encore distinctes : refonte en moteur unique non terminée.
+- Correctif ergonomique ajouté : cibles tactiles >=44 px pour commandes des arbres, blocage du défilement tactile dans les SVG et confinement du défilement.
+- Références actuelles : Raxxanterax, Plant Oracle Druid Leveling, Mobalytics, mise à jour 24/12/2026, https://mobalytics.gg/poe-2/builds/plant-oracle-druid-leveling-build-guide ; Helm Breaker, Minion Army Infernalist, Maxroll, mise à jour 31/12/2026, https://maxroll.gg/poe2/build-guides/minion-army-infernalist-build-guide .
+- ATTENTION : le guide Infernalist est pour Witch (classe Sorcière dans notre interface), pas la classe Sorceress de PoE2.
+- Les deux PDF v5 indiquent des jalons de passifs mais pas tous les IDs de petits noeuds par niveau. Aucun parcours point par point ne peut être certifié à partir de ces seules informations. Ne pas annoncer un chemin calculé comme itinéraire officiel.
+- Tests automatisés disponibles : intégrité ZIP et syntaxe JavaScript. Simulation complète des clics et gestes Android NON réalisée; statut À TESTER.
+- À faire : obtenir les exports d'allocations de chaque variante, vérifier les identifiants et l'ordre des points intermédiaires; tester physiquement pinch et plein écran.

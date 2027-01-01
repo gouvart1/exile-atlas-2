@@ -1,4 +1,4 @@
-const CACHE='exile-atlas-2-v1.1.0';
+const CACHE='exile-atlas-2-v1.2.1-guides-v5';
 const CORE=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));});
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();});

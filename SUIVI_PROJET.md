@@ -117,9 +117,83 @@ Créer une application **Exile Atlas 2** consacrée à Path of Exile 2 : choix d
 **État actuel de ce document :** rédigé et prêt à être ajouté à la racine du dépôt sous le nom exact `SUIVI_PROJET.md`. Son ajout à GitHub n'est pas encore confirmé.
 
 ## 10. Livraison de test : mises à jour PWA v1.1.0 (30/12/2026)
-- **Statut : À tester, NON publié sur GitHub au moment de la préparation.**
+- **Statut historique au moment de la préparation : À tester. État actualisé : publié et testé sur Android, voir sections 11 et 12.**
 - **Fichiers modifiés :** `index.html` (bannière de mise à jour), `service-worker.js` (cache `exile-atlas-2-v1.1.0`, activation sur demande). `SUIVI_PROJET.md` actualisé.
 - **Fichiers conservés :** manifeste, icônes, contenu du guide et arbre. Aucune suppression volontaire des données de progression.
 - **Principe :** vérification au démarrage, au retour au premier plan et toutes les heures ; si un nouveau worker est installé, bouton « Mettre à jour » ou « Plus tard ».
 - **Test requis :** publier ces trois fichiers ; ouvrir l'application connectée ; contrôler guide/arbre ; lors d'une version suivante, vérifier que la bannière apparaît et que le bouton charge la nouvelle version sans perdre les cases cochées. Tester hors ligne séparément.
 - **Limite :** la première transition depuis l'ancien worker qui activait immédiatement les versions peut nécessiter une réouverture de l'application ; la bannière est surtout vérifiable lors de la mise à jour suivante.
+
+## 11. Retour de test Android après publication de la v1.1.0
+
+**Retour de Benoît :** la notification « mise à jour prête » est apparue, le bouton de mise à jour a été utilisé et « tout fonctionne », **sauf le zoom à deux doigts sur téléphone**, qui ne fonctionnait déjà pas avant la v1.1.0.
+
+- **Mise à jour PWA v1.1.0 : VALIDÉE par l'utilisateur** pour la détection et le rechargement, ainsi que le fonctionnement général de l'application.
+- **Conservation de la progression :** pas de confirmation spécifique d'un test avec cases cochées ; à vérifier si nécessaire.
+- **Nouveau défaut consigné (préexistant) : À CORRIGER.** Le pincement à deux doigts (*pinch-to-zoom*) ne fonctionne pas sur l'arbre de talents Android. Les contrôles de zoom par boutons/molette sont distincts et ne prouvent pas le fonctionnement du geste tactile.
+- **Prochaine priorité :** correction ciblée du geste à deux doigts sur le SVG de l'arbre en plein écran et dans la page, sans modifier les données, icônes, connexions, sélection des talents ou mécanisme de mise à jour.
+- **Test d'acceptation :** deux doigts écartés = agrandir ; rapprochés = réduire ; déplacement à un doigt = panoramique ; toucher bref sur une icône = description ; aucun défilement parasite pendant le geste ; quitter le plein écran reste possible.
+- **Publication GitHub :** cette mise à jour du suivi reste à déposer sur `main` ; aucun correctif du zoom n'est encore publié.
+
+## 12. État consolidé et procédure de sauvegarde (30 décembre 2026)
+
+### Réalisé et confirmé par Benoît
+- Dépôt GitHub : `gouvart1/exile-atlas-2`, publication GitHub Pages depuis `main` ; derniers déploiements signalés verts.
+- Application Android installée et opérationnelle.
+- Mise à jour **v1.1.0** : notification détectée, bouton « Mettre à jour » utilisé, application rechargée et fonctionnelle.
+- Fichier `SUIVI_PROJET.md` présent dans GitHub ; doublon de suivi supprimé selon Benoît.
+- Branche **`sauvegarde-v1-0`** créée depuis `main` avant la mise à jour 1.1.0, puis retour sur `main`.
+- **Release/tag `v1.1.0`** créée et visible dans GitHub, confirmée par Benoît. Elle sert de point de retour stable.
+
+### État des sauvegardes
+| Élément | Usage | Décision |
+|---|---|---|
+| `main` | Version officielle publiée et utilisée par Android | Conserver |
+| `sauvegarde-v1-0` | Ancienne branche de sauvegarde, avant v1.1.0 | **Conserver pour le moment**, même si redondante ; suppression éventuelle plus tard seulement |
+| Tag/release `v1.1.0` | Photo immuable de la version Android validée | **Conserver impérativement** |
+| Futures branches `test-*` | Préparer les modifications sans toucher à `main` | À utiliser pour les changements importants |
+| Futures releases `v1.2.0`, etc. | Sauvegarder chaque version validée | À créer **après validation**, pas avant |
+
+### Procédure obligatoire pour Copilot et Claude
+1. **Avant de coder :** lire `SUIVI_PROJET.md`, récupérer les fichiers les plus récents du dépôt GitHub et vérifier la dernière release stable. Ne jamais partir d'une ancienne archive sans comparer.
+2. **Avant modification :** vérifier qu'un tag de la dernière version validée existe ; créer une branche `test-<fonction>` depuis `main` pour les modifications importantes.
+3. **Développer et tester :** changer uniquement les fichiers nécessaires ; conserver les fonctionnalités existantes et la progression utilisateur.
+4. **Après test validé par Benoît :** intégrer les fichiers sur `main`, vérifier GitHub Pages et l'application Android ; créer la release/tag de la nouvelle version stable.
+5. **À chaque session :** actualiser ce suivi avec la date, la version, les fichiers modifiés, les tests, le statut et la prochaine étape. Publier le suivi sur GitHub **avec les noms de fichiers inchangés**.
+6. **Si le test échoue :** ne pas créer de release stable ; corriger sur la branche de test ou revenir au tag validé.
+
+### Prochaine étape technique (non commencée)
+**Version envisagée : v1.2.0, correction du zoom tactile à deux doigts sur Android.**
+- Reproduire le défaut dans l'arbre SVG, normal et plein écran.
+- Gérer deux points de contact tactiles et la variation de distance entre eux ; conserver le centre du pincement.
+- Éviter que le geste déclenche un clic involontaire sur un talent ou le défilement de la page.
+- Ne pas toucher aux données officielles, aux icônes, au parcours de talents ni au système de mise à jour v1.1.0.
+- Tester : pincement pour zoomer/dézoomer, glissement à un doigt, clic sur talent, fermeture du plein écran, fonctionnement PC.
+- **Ne marquer v1.2.0 validée et ne créer sa release qu'après retour positif de Benoît.**
+
+### Autres travaux encore ouverts
+- Test réel hors ligne sur Android.
+- Test explicite de conservation des cases de progression après mise à jour.
+- Parcours exact de l'arbre Plant Oracle acte 1, non encore validé contre le planificateur de Raxxanterax.
+- Compléter les guides niveau par niveau, autres actes et endgame ; vérifier les données selon le patch.
+- Continuer à améliorer les traductions françaises et l'ergonomie si de nouveaux défauts sont signalés.
+
+**Statut de cette édition :** document actualisé localement ; **à remplacer sur GitHub dans `main`**. Aucun fichier applicatif n'a été modifié dans cette étape.
+
+## 13. Correctif préparé : zoom tactile (v1.2.0-test1)
+- **Statut : À tester, non validé et non publié sur `main`.**
+- **Modification ciblée :** `index.html` remplace la gestion d'un seul pointeur par une gestion de plusieurs pointeurs (pincement, déplacement, sélection). `service-worker.js` reçoit le cache de test `exile-atlas-2-v1.2.0-test1`.
+- **Préservé :** arbre, icônes, guide, panneau de description, système de mise à jour v1.1.0 et données de progression.
+- **Contrôle réalisé :** syntaxe JavaScript valide ; aucun test tactile Android réel encore effectué.
+- **Étape suivante :** déposer les fichiers sur une branche `test-zoom-tactile`, vérifier les différences, puis organiser un test Android sans remplacer la version stable avant validation. GitHub Pages configuré sur `main` ne publie pas automatiquement une branche de test.
+- **Critères :** pincement fluide, déplacement à un doigt, clic sur talent, plein écran, aucun clic accidentel après pincement.
+
+
+## 14. Préparation des guides PDF v5 (1 janvier 2027)
+- **À tester / non publié :** ajout d'un module de démarrage Druide Oracle et Sorcière Infernaliste à `index.html` depuis les deux PDF v5 de Benoît.
+- Barre par phase, règles de montée des gemmes, tous les groupes de soutiens, priorités de passifs/ascendance, équipement par tranche, quêtes d'Esprit et points permanents.
+- Navigation par personnage, niveau et rubrique ; checklist locale des quêtes.
+- Fichiers à remplacer sur `main` après contrôle : `index.html`, `service-worker.js`, `SUIVI_PROJET.md`.
+- Le zoom tactile Android reste **non validé**. Cette livraison ne prétend pas le corriger.
+- Après publication, vérifier : apparition du module, changement de build, progression par niveau, quêtes cochées après réouverture, arbre existant, mise à jour PWA et affichage mobile.
+- Les deux guides sont des documents utilisateur v5 PoE2 1.0 ; leurs informations ne constituent pas une vérification indépendante des changements de patch.

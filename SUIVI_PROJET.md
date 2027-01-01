@@ -197,3 +197,9 @@ Créer une application **Exile Atlas 2** consacrée à Path of Exile 2 : choix d
 - Le zoom tactile Android reste **non validé**. Cette livraison ne prétend pas le corriger.
 - Après publication, vérifier : apparition du module, changement de build, progression par niveau, quêtes cochées après réouverture, arbre existant, mise à jour PWA et affichage mobile.
 - Les deux guides sont des documents utilisateur v5 PoE2 1.0 ; leurs informations ne constituent pas une vérification indépendante des changements de patch.
+
+### Ajustement UX de la livraison v5
+- Les guides v5 s'ouvrent maintenant **dans la fiche du build** `Entangle Oracle` ou `Minion Army Infernalist`, pas dans une section indépendante sous le catalogue.
+- La barre principale correspond au niveau choisi ; les autres étapes sont repliées.
+- L'arbre officiel et les anciennes fonctions restent accessibles dans un volet dépliable du Druide.
+- À tester : choix du build depuis l'accueil, retour au catalogue, changement de niveau et ouverture du volet de l'arbre.

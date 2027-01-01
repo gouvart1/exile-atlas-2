@@ -204,3 +204,24 @@ Créer une application **Exile Atlas 2** consacrée à Path of Exile 2 : choix d
 - Bouton « Aller à l'arbre officiel du Druide » ajouté au guide v5.
 - Barre adaptée au niveau avec accès aux autres phases.
 - Statut : préparé, contrôle de syntaxe seulement ; test PC et Android encore requis. Le pincement tactile demeure non validé.
+
+## 15. Navigation unifiée des guides (01/01/2027)
+- **Préparé, non validé sur Android.** La classe/le build sont choisis une seule fois dans le catalogue ; le guide ne propose plus un second sélecteur de personnage.
+- Le guide v5 s'ouvre dans la fiche sélectionnée, avec barre adaptée au niveau, gemmes, talents, équipement et quêtes.
+- Arbre Druide existant conservé sans remplacement.
+- Un arbre officiel général est ajouté à la Sorcière : connexions et positions officielles, clic pour informations, zoom et plein écran. **Le chemin d'attribution propre à l'Infernaliste n'est pas encore vérifié** ; aucun nœud n'est présenté comme attribué.
+- Test requis sur PC/Android : navigation depuis le catalogue, absence de mélange entre builds, arbre de chaque classe, retour, sauvegarde des quêtes.
+
+### Parcours de talents Sorcière (v5)
+- 9 talents majeurs repérés par leurs identifiants officiels dans `data.json` et affichés sur l'arbre avec mise en évidence selon le niveau.
+- Ordre issu du PDF de Benoît, recoupé avec les noms présents dans les données officielles ; paliers d'affichage indicatifs, **pas** un chemin exact point par point.
+- Références complémentaires : Maxroll Minion Army Infernalist 1.0 (Helm Breaker, 31/12/2026), ARPGDB 1.0, 9SKY. Ces variantes ne sont pas nécessairement identiques au PDF ; ne pas fusionner silencieusement leurs arbres.
+- Test Android et validation utilisateur encore nécessaires.
+
+## 16. Audit croisé des guides v5 (01/01/2027)
+- Vérification statique : présence des deux fiches, sélecteur de build unique depuis l'accueil, données de gemmes/équipement/talents/quêtes des PDF, et arbres SVG distincts.
+- Sources consultées : Maxroll Minion Army Infernalist 1.0 (Helm Breaker, 31/12/2026), 9SKY Infernalist 1.0, ARPGDB Infernalist 1.0 ; pour le Druide, Mobalytics Raxxanterax Plant Oracle 1.0 et 9SKY.
+- **Divergence importante :** le PDF Sorcière v5 choisit Molosse infernal loyal comme première ascendance, tandis que Maxroll 1.0 privilégie une variante Mage démoniaque. Le guide de l'application conserve explicitement le parcours du PDF et avertit de ne pas mélanger les variantes.
+- Les paliers de niveaux des PDF ne constituent pas un ordre exact nœud par nœud. Les talents Sorcière identifiés ont des IDs officiels, mais leurs chemins intermédiaires restent non validés.
+- Amélioration UX : niveau unique dans la fiche, équipement et passifs filtrés sur la tranche du personnage ; informations des autres étapes conservées dans les données.
+- **À tester sur appareil :** rendu et clic des deux arbres, navigation entre builds, sauvegarde des cases, mise à jour PWA, zoom tactile. Aucun test Android réel n'a été effectué ici.
